@@ -1,3 +1,26 @@
+# Fedora-compresSO
+
+Prototipo histórico de raíz Fedora. Las ramas activas son `main` y `exp/fast-zram-zswap-daemons`. Este README registra el estado verificable.
+
+| Ruta | Uso |
+|---|---|
+| [distro.spec](distro.spec) | Notas de diseño con GLSL y bloques INI. Pendiente convertirlas a un manifiesto que pueda consumir el constructor. |
+| [mk_distro_utils.sh](mk_distro_utils.sh) | Prototipo de raíz Fedora 39 con DNF. El script histórico no produce la ISO. |
+| [compressos-hal-exp](compressos-hal-exp/README.md) | Copia experimental del módulo de memoria para Mint. |
+| [Workflow de auditoría](.github/workflows/build-iso.yml) | Comprueba archivos y sintaxis. |
+| [Pruebas de memoria](.github/workflows/compresso-hal-exp-tests.yml) | Pruebas Python y validación Bash del módulo experimental. |
+
+El build histórico mezclaba script y YAML y referenciaba un archivo inexistente en `scripts/`. La próxima construcción requiere una base Fedora vigente, un manifiesto limpio, empaquetado Live con cargador BIOS/UEFI y una prueba QEMU antes de publicar.
+
+### FastRAM en Fedora
+
+El perfil de referencia es `zram-fast` de HAL. La rama experimental conserva las herramientas. Su empaquetado Fedora y la gestión de un único propietario de ZRAM quedan pendientes. El [mapa de ramas de HAL](https://github.com/hegonhernandez-pixel/CompressOS-HAL/blob/main/README.md#mapa-de-ramas-y-entregables) enlaza la prueba física, SliTaz Live y Bare Metal USB.
+
+El [manifiesto histórico](readme.md) y el diseño original que sigue a continuación se conservan como referencias.
+
+<details>
+<summary>Diseño original</summary>
+
 # =======================================================
 # CONFIGURACIÓN DE CONSTRUCCIÓN DE LA DISTRIBUCIÓN (distro.spec)
 # =======================================================
@@ -88,3 +111,5 @@ Enable_Proton = true
 Enable_LXD_Containers = true
 Packages = lxd, wine-core, dxvk-native
 
+
+</details>
